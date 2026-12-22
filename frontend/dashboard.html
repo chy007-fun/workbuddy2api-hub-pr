@@ -720,6 +720,13 @@ table.account-cards tr.acct-group-row td::before{content:none}
 .acct-exp{font-size:10px;color:var(--dim);margin-top:2px;
   font-variant-numeric:tabular-nums;cursor:help}
 .credit-summary{white-space:nowrap}
+/* 「7 天内到期」副行：卡在「可用积分」下面一行，提醒临期额度会被作废。
+   数字用 warn 色（临期语义），标签与单位走 dim，不与主行的大字抢视线。 */
+.credit-exp7{display:flex;align-items:baseline;gap:4px;font-size:11px;line-height:1.2;color:var(--dim)}
+.credit-exp7-label{font-weight:500}
+.credit-exp7-num{font-size:13px;font-weight:700;color:var(--warn);font-variant-numeric:tabular-nums}
+.credit-exp7-unit{font-size:11px;font-weight:500;color:var(--dim)}
+.credit-exp7[data-empty="1"]{display:none}
 .credit-kind{font-size:11px;font-weight:500;color:var(--dim)}
 .credit-stack{display:flex;flex-direction:column;align-items:flex-start;gap:3px;white-space:nowrap;min-width:0}
 .credit-main{display:inline-flex;align-items:baseline;gap:6px;line-height:1.15}
@@ -5326,6 +5333,7 @@ if(!window.__NEXT_UI__ && defaultConsoleLayout) {
     "收起功能导航": "Collapse navigation",
     "立即刷新当前数据": "Refresh data now",
     "可用积分：只算启用且未触发保留/限额护栏的账号之和，与「N/M 账号」同一口径": "Available credits: sum of enabled accounts not paused by reserve or daily limits (matches N/M accounts)",
+    "7 天内到期的积分：按最近一次积分刷新的包级快照计算，与账号卡上的「临期」徽标同一口径；只统计启用且未触发护栏的账号，与「可用积分」同一口径。": "Credits expiring within 7 days: summed from the package-level snapshot of the latest credit refresh, same basis as the Expiring badge on account cards; counts only enabled accounts not paused by guardrails, same basis as Available.",
     "总积分：全部账号（含停用）之和": "Total credits: sum of all accounts including disabled ones",
     "健康账号数 / 账号总数": "Healthy accounts / total accounts",
     "当前页请求的 Token 用量图": "Token usage chart for requests on this page",
@@ -12514,9 +12522,14 @@ html[data-ui="next"] #pageSettings .next-settings-group.active .next-settings-gr
         <span id="tabIntlViewBadge" class="badge s mini">当前视图</span>
       </div>
       <div class="tw-card-metrics">
-        <div class="credit-summary">
-          <span id="tabIntlAvailCred" class="tw-credit-value tw-credit-positive" title="可用积分：只算启用且未触发保留/限额护栏的账号之和，与「N/M 账号」同一口径">0</span>
-          <span class="tw-help-tight">/ <span id="tabIntlCredits" class="tw-strong" title="总积分：全部账号（含停用）之和">0</span> 总积分 · <span id="tabIntlAccts" class="tw-strong">0/0 账号</span></span>
+        <div class="credit-stack">
+          <div class="credit-summary">
+            <span id="tabIntlAvailCred" class="tw-credit-value tw-credit-positive" title="可用积分：只算启用且未触发保留/限额护栏的账号之和，与「N/M 账号」同一口径">0</span>
+            <span class="tw-help-tight">/ <span id="tabIntlCredits" class="tw-strong" title="总积分：全部账号（含停用）之和">0</span> 总积分 · <span id="tabIntlAccts" class="tw-strong">0/0 账号</span></span>
+          </div>
+          <div id="tabIntlExpiring7" class="credit-exp7" data-empty="1" title="7 天内到期的积分：按最近一次积分刷新的包级快照计算，与账号卡上的「临期」徽标同一口径；只统计启用且未触发护栏的账号，与「可用积分」同一口径。">
+            <span class="credit-exp7-label">7天内到期</span><b class="credit-exp7-num">—</b><span class="credit-exp7-unit">积分</span>
+          </div>
         </div>
         <span id="tabIntlKeyBadge" class="badge s mini">0 个 Key</span>
       </div>
@@ -12531,9 +12544,14 @@ html[data-ui="next"] #pageSettings .next-settings-group.active .next-settings-gr
         <span id="tabCnViewBadge" class="badge warn mini tw-hidden">当前视图</span>
       </div>
       <div class="tw-card-metrics">
-        <div class="credit-summary">
-          <span id="tabCnAvailCred" class="tw-credit-value tw-credit-positive" title="可用积分：只算启用且未触发保留/限额护栏的账号之和，与「N/M 账号」同一口径">0</span>
-          <span class="tw-help-tight">/ <span id="tabCnCredits" class="tw-strong" title="总积分：全部账号（含停用）之和">0</span> 总积分 · <span id="tabCnAccts" class="tw-strong">0/0 账号</span></span>
+        <div class="credit-stack">
+          <div class="credit-summary">
+            <span id="tabCnAvailCred" class="tw-credit-value tw-credit-positive" title="可用积分：只算启用且未触发保留/限额护栏的账号之和，与「N/M 账号」同一口径">0</span>
+            <span class="tw-help-tight">/ <span id="tabCnCredits" class="tw-strong" title="总积分：全部账号（含停用）之和">0</span> 总积分 · <span id="tabCnAccts" class="tw-strong">0/0 账号</span></span>
+          </div>
+          <div id="tabCnExpiring7" class="credit-exp7" data-empty="1" title="7 天内到期的积分：按最近一次积分刷新的包级快照计算，与账号卡上的「临期」徽标同一口径；只统计启用且未触发护栏的账号，与「可用积分」同一口径。">
+            <span class="credit-exp7-label">7天内到期</span><b class="credit-exp7-num">—</b><span class="credit-exp7-unit">积分</span>
+          </div>
         </div>
         <span id="tabCnKeyBadge" class="badge warn mini">0 个 Key</span>
       </div>
@@ -16706,6 +16724,24 @@ function updateUI(){
   const intlActive = intlAccts.filter(isAcctActive).length;
   const cnActive = cnAccts.filter(isAcctActive).length;
 
+  // 「7 天内到期」副行：把每个账号积分包里**会真正作废**的那部分加总，挂在
+  // 「可用积分」下面一行。账号范围与「可用积分」同口径（isAcctActive），
+  // 否则副行会大于主行。
+  const elIntlExp7 = document.getElementById("tabIntlExpiring7");
+  if(elIntlExp7){
+    const v = creditExpiringWithinDays(intlAccts.filter(isAcctActive), 7);
+    const num = elIntlExp7.querySelector(".credit-exp7-num");
+    if(num) num.textContent = (v == null) ? "—" : fmtCredits(v);
+    elIntlExp7.dataset.empty = (v == null) ? "1" : "0";
+  }
+  const elCnExp7 = document.getElementById("tabCnExpiring7");
+  if(elCnExp7){
+    const v = creditExpiringWithinDays(cnAccts.filter(isAcctActive), 7);
+    const num = elCnExp7.querySelector(".credit-exp7-num");
+    if(num) num.textContent = (v == null) ? "—" : fmtCredits(v);
+    elCnExp7.dataset.empty = (v == null) ? "1" : "0";
+  }
+
   // 区域卡片：大字 = 可用积分（只算 isAcctActive——启用且未触发保留/限额
   // 护栏的账号，与旁边的 N/M 账号计数同一口径）；小字 = 总积分（全部账号
   // 含停用）。数字各挂各的节点，样式（大字/小字）由 HTML 决定。
@@ -16962,6 +16998,44 @@ async function loadCodeartsOverview(force){
 function fmtCredits(value){
   if(value == null || value === "" || isNaN(Number(value))) return "—";
   return Number(value).toLocaleString(undefined, {maximumFractionDigits: 2});
+}
+
+// 一个账号的积分包里，**会真正作废**且落在 days 天窗口内的剩余额度合计。
+// 口径与账号卡上的「临期」徽标一致（见 renderCreditsDetail 的推导）：
+//   - 只认还有剩余（remain > 0）、没过期、不是 no_expiry、不是 enterprise 的包；
+//   - 到期时间用 expire_time（抵扣截止时间），缺失时退回 cycle_end_time；
+//   - days_left 后端已算好就直接用，没有就从时间戳现场推算（与后端
+//     wb_accounts.py 的 days_left 推导同式：round(diff_sec / 86400, 1)）。
+// 返回 null = 这批账号没有任何可判定的积分包（不是 0，0 意为「确实没有临期额度」）。
+function creditExpiringWithinDays(accountList, days){
+  const win = (days == null) ? 7 : days;
+  const nowMs = Date.now();
+  let total = 0.0, seen = false;
+  (accountList || []).forEach(a => {
+    const cred = a && a.credits;
+    if(!cred || cred.remain == null) return;
+    const pkgs = Array.isArray(cred.packages) ? cred.packages : [];
+    pkgs.forEach(p => {
+      if(!p) return;
+      if(p.no_expiry) return;
+      if(p.package_code === 'enterprise') return;
+      if(p.is_expired) return;
+      const rem = Number(p.remain ?? p.CycleCapacityRemain) || 0;
+      if(rem <= 0) return;
+      let d = (p.days_left !== undefined && p.days_left !== null) ? Number(p.days_left) : null;
+      if(d === null){
+        const endStr = p.expire_time || p.ExpiredTime || p.cycle_end_time || p.CycleEndTime || '';
+        if(!endStr || endStr === '-') return;
+        const ts = new Date(String(endStr).replace(/-/g,'/').replace('T',' ')).getTime();
+        if(isNaN(ts)) return;
+        d = Math.round((ts - nowMs) / 86400000 * 10) / 10;
+      }
+      if(d < 0 || d > win) return;
+      total += rem;
+      seen = true;
+    });
+  });
+  return seen ? total : null;
 }
 
 function renderCodeartsCards(r){

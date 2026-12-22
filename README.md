@@ -209,6 +209,9 @@ python -X utf8 tests/run_all.py
 
 ### Unreleased
 
+- 总览页国际版 / 国内版积分卡片恢复「7 天内到期」积分副行：按积分包的到期时间汇总启用且未触发护栏账号的临期积分，口径与「可用积分」一致。
+- The overview credit cards for Global and China again show an "expiring within 7 days" row: sums remaining credits of packages expiring within 7 days for enabled accounts not paused by guardrails, matching the "Available" basis.
+
 - 使用 Go 托管面板时，可设置 `WB_GO_DISABLE_ON_11140=1`。WorkBuddy 返回 HTTP 403 且错误码为 11140 时，网关会立即停止本次请求，停用该账号的模型调用和自动任务。重启后仍然生效，确认限制解除后可在面板手动启用。默认关闭，沿用 12 小时冷却。其他 403 不会触发停用。
 - With the Go-managed panel, set `WB_GO_DISABLE_ON_11140=1` to stop the current request and disable both dispatch and scheduled tasks when WorkBuddy returns HTTP 403 with code 11140. The account stays disabled across restarts until you re-enable it in the panel. The default remains a 12-hour cooldown. Other 403 responses do not disable accounts.
 
