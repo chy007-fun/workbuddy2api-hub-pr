@@ -202,7 +202,7 @@ export PYTHONPATH=backend   # PowerShell: $env:PYTHONPATH = "backend"
 python -X utf8 tests/run_all.py
 ```
 
-- 390 个套件：295 个 Python + 95 个 JS（`node` 须在 `PATH` 上）。
+- 391 个套件：296 个 Python + 95 个 JS（`node` 须在 `PATH` 上）。
 - 完整版本更新历史请参阅 [**docs/CHANGELOG.md**](https://github.com/niyouqianma/workbuddy2api-hub/blob/main/docs/CHANGELOG.md)。
 
 ---
@@ -217,6 +217,9 @@ python -X utf8 tests/run_all.py
 
 - 新导航的外观菜单新增「黑白布局」，调整登录页、总览、账号工具栏和移动端排版。默认关闭，选择仅保存在当前浏览器。再次点击即可恢复原布局，切换时页面会重新加载。
 - The appearance menu in the new navigation now offers a **Monochrome layout** for sign-in, the overview, account tools and mobile screens. It is off by default and saved in this browser only. Toggle it again to restore the original layout. Switching reloads the page.
+
+- Windows 下无控制台父进程（pythonw 看门狗链）拉起控制台子进程时不再弹出可见窗口：`wb-gateway`、图片转换 `convert/ffmpeg`、resident 看门狗与小浣熊认领子进程统一在父进程无控制台时加 `CREATE_NO_WINDOW`；有控制台时行为不变，Go 网关 stderr 在静默模式下转入运行日志。
+- Console-subsystem children launched from a console-less Windows parent (the pythonw watchdog chain) no longer open a visible console window: `wb-gateway`, image `convert/ffmpeg`, the resident watchdog and the Raccoon claim subprocess pass `CREATE_NO_WINDOW` when the parent has no console; behaviour with a console is unchanged, and the Go gateway's stderr is forwarded to the runtime log in silent mode.
 
 ## 六、致谢与免责声明
 
