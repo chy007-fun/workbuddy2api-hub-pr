@@ -218,6 +218,9 @@ python -X utf8 tests/run_all.py
 - 新导航的外观菜单新增「黑白布局」，调整登录页、总览、账号工具栏和移动端排版。默认关闭，选择仅保存在当前浏览器。再次点击即可恢复原布局，切换时页面会重新加载。
 - The appearance menu in the new navigation now offers a **Monochrome layout** for sign-in, the overview, account tools and mobile screens. It is off by default and saved in this browser only. Toggle it again to restore the original layout. Switching reloads the page.
 
+- 价格刷新启动时检查最新时间线：没有历史或已超过刷新间隔立即补抓，未到期只等剩余时间；首次抓取失败时最多 15 分钟内重试一次；未定价模型的候选映射建议上限由 3 提高到 8。
+- Pricing refresh now checks the newest timeline row at startup: fetch immediately when there is no history or the interval already elapsed, otherwise wait only the remaining time; a failed first fetch retries within 15 minutes; the unpriced-model candidate suggestions cap is raised from 3 to 8.
+
 ## 六、致谢与免责声明
 
 本项目在协议逆向、风控规避与工程化过程中参考并致谢以下开源项目（排名不分先后）：
