@@ -202,7 +202,7 @@ export PYTHONPATH=backend   # PowerShell: $env:PYTHONPATH = "backend"
 python -X utf8 tests/run_all.py
 ```
 
-- 390 个套件：295 个 Python + 95 个 JS（`node` 须在 `PATH` 上）。
+- 391 个套件：296 个 Python + 95 个 JS（`node` 须在 `PATH` 上）。
 - 完整版本更新历史请参阅 [**docs/CHANGELOG.md**](https://github.com/niyouqianma/workbuddy2api-hub/blob/main/docs/CHANGELOG.md)。
 
 ---
@@ -217,6 +217,9 @@ python -X utf8 tests/run_all.py
 
 - 新导航的外观菜单新增「黑白布局」，调整登录页、总览、账号工具栏和移动端排版。默认关闭，选择仅保存在当前浏览器。再次点击即可恢复原布局，切换时页面会重新加载。
 - The appearance menu in the new navigation now offers a **Monochrome layout** for sign-in, the overview, account tools and mobile screens. It is off by default and saved in this browser only. Toggle it again to restore the original layout. Switching reloads the page.
+
+- 「网关模型清单」的勾选现在也约束客户端发现：API 客户端请求 `/v1/models` 与 `/codex/models` 时只返回已勾选且当前目录存在的模型；面板带有效 `X-Panel-Token` 仍看完整目录以便勾回未选模型；未保存过选择保持全量（升级兼容）。
+- The 「网关模型清单」 selection now also gates client discovery: API clients calling `/v1/models` and `/codex/models` only see ticked models that exist in the current catalogue; panel requests with a valid `X-Panel-Token` still see the full catalogue so unticked models can be ticked back; installs that never saved a selection keep the full list.
 
 ## 六、致谢与免责声明
 

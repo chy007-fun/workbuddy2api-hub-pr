@@ -441,7 +441,7 @@ from wb_classic_web import (
     WebRoutes, initialize as _init_classic_web,
 )
 from wb_http_models import (
-    ModelRoutes, initialize as _init_http_models,
+    ModelRoutes, filter_models_by_selection, initialize as _init_http_models,
 )
 from wb_classic_mcp import (
     McpRoutes, initialize as _init_classic_mcp,
