@@ -218,6 +218,9 @@ python -X utf8 tests/run_all.py
 - 新导航的外观菜单新增「黑白布局」，调整登录页、总览、账号工具栏和移动端排版。默认关闭，选择仅保存在当前浏览器。再次点击即可恢复原布局，切换时页面会重新加载。
 - The appearance menu in the new navigation now offers a **Monochrome layout** for sign-in, the overview, account tools and mobile screens. It is off by default and saved in this browser only. Toggle it again to restore the original layout. Switching reloads the page.
 
+- 模型目录不再混入已下架模型：上游 `/v3/config` 返回实时目录时，只使用 `agents[].models` 选择器列表（不再把 `models[]` 元数据表里的整表 id 并进目录）；静态快照只给实时目录里的模型补元数据，不再新增上游已下架的 id（窄端点兜底除外）；没有有效 `credits` 的模型不再对外宣告。
+- The model catalogue no longer leaks retired models: when the live `/v3/config` catalogue is available, only the `agents[].models` picker list is used (ids from the `models[]` metadata table are no longer unioned in); the bundled snapshot only fills metadata for models in the live catalogue instead of adding ids the upstream dropped (except for the narrow endpoint fallback); models without valid `credits` are no longer advertised.
+
 ## 六、致谢与免责声明
 
 本项目在协议逆向、风控规避与工程化过程中参考并致谢以下开源项目（排名不分先后）：
